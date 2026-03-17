@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drawing App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>🎨 Drawing App</h1>
+
+    <div class="container">
+        <div class="toolbar">
+            <div class="tool-group">
+                <label>Color:</label>
+                <input type="color" id="colorPicker" class="color-picker" value="#000000">
+            </div>
+
+            <div class="tool-group">
+                <div class="preset-colors">
+                    <div class="preset-color active" style="background: #000000;" onclick="selectColor('#000000', this)"></div>
+                    <div class="preset-color" style="background: #ff4757;" onclick="selectColor('#ff4757', this)"></div>
+                    <div class="preset-color" style="background: #2ecc71;" onclick="selectColor('#2ecc71', this)"></div>
+                    <div class="preset-color" style="background: #3742fa;" onclick="selectColor('#3742fa', this)"></div>
+                    <div class="preset-color" style="background: #ffa502;" onclick="selectColor('#ffa502', this)"></div>
+                    <div class="preset-color" style="background: #ffffff; border: 2px solid #ddd;" onclick="selectColor('#ffffff', this)"></div>
+                </div>
+            </div>
+
+            <div class="tool-group">
+                <label>Size:</label>
+                <input type="range" id="brushSize" class="size-slider" min="1" max="50" value="5">
+                <span class="size-display" id="sizeDisplay">5px</span>
+            </div>
+
+            <div class="tool-group">
+                <button class="tool-btn" id="brushBtn" onclick="selectTool('brush')">🖌️ Brush</button>
+                <button class="tool-btn" id="eraserBtn" onclick="selectTool('eraser')">🧹 Eraser</button>
+            </div>
+
+            <div class="tool-group">
+                <button class="tool-btn danger" onclick="clearCanvas()">🗑️ Clear</button>
+                <button class="tool-btn" onclick="saveDrawing()">💾 Save</button>
+            </div>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="drawingCanvas" width="860" height="600"></canvas>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
